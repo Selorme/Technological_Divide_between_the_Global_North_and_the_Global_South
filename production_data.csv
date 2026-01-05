@@ -1,0 +1,9 @@
+Region,Region_Type,AI_Value_Added_GDP,AIPI,AI_Exposure,Tradable_Sector_Exposure,Non_Tradable_Sector_Exposure,AI_Intensive_Sector_Exposure
+USA,Global North,16.3,0.77,0.85,0.43,0.67,0.85
+OAD,Global North,14.1,0.73,0.77,0.36,0.56,0.77
+EUS,Global North,12.9,0.68,0.82,0.40,0.60,0.82
+CHN,Global South,12.1,0.64,0.58,0.30,0.43,0.58
+EML,Global South,8.7,0.50,0.72,0.24,0.46,0.72
+EMA,Global South,10.7,0.50,0.72,0.18,0.41,0.72
+LIC,Global South,11.9,0.35,0.72,0.17,0.47,0.72
+ROW,Global South,6.4,,,,,

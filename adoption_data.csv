@@ -1,0 +1,5 @@
+Income_Group,Region_Type,Internet_Users_Pct,Mobile_Internet_Pct,Fixed_Broadband_Per100,Digital_Payment_Pct,Smartphone_Connections_Per100,Firms_Internet_Pct,Firms_Cloud_Pct
+HIC,Global North,92,85,38,93,100,,80
+UMIC,Global South,79,70,28,74,100,,
+LMIC,Global South,56,42,4,38,,,
+LIC,Global South,26,16,0,25,,,

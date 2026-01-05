@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Divide Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            padding: 20px;
+            animation: fadeIn 0.5s;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 0.4em;
+            margin-bottom: 3px;
+            color: #00d4ff;
+            text-shadow: 0 0 20px rgba(0,212,255,0.5);
+        }
+        h2 {
+            font-size: 0.5em;
+            margin-bottom: 5px;
+            color: #00d4ff;
+        }
+        h3 {
+            font-size: 0.3em;
+            margin: 3px 0 2px 0;
+            color: #ff6b6b;
+        }
+        p, li {
+            font-size: 0.25em;
+            line-height: 1.4;
+            margin-bottom: 2px;
+        }
+        ul {
+            margin-left: 10px;
+        }
+        .highlight {
+            color: #ffd93d;
+            font-weight: bold;
+        }
+        .data-box {
+            background: rgba(0,212,255,0.1);
+            border-left: 4px solid #00d4ff;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 8px;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .controls {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+        }
+        button {
+            background: #00d4ff;
+            color: #1a1a2e;
+            border: none;
+            padding: 2px 4px;
+            font-size: 0.22em;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #00a8cc;
+            transform: scale(1.05);
+        }
+        button:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: scale(1);
+        }
+        .slide-number {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            font-size: 0.25em;
+            color: #888;
+        }
+        .chart-placeholder {
+            background: rgba(255,255,255,0.05);
+            border: 2px dashed #555;
+            padding: 3px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 2px 0;
+            font-style: italic;
+            color: #888;
+            font-size: 0.16em;
+        }
+        .stat {
+            font-size: 0.4em;
+            color: #ffd93d;
+            font-weight: bold;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2px 0;
+            font-size: 0.16em;
+        }
+        th, td {
+            padding: 1px;
+            text-align: left;
+            border-bottom: 1px solid #444;
+        }
+        th {
+            background: rgba(0,212,255,0.2);
+            color: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1>Tech Divide: How Global Tech Production and Adoption Patterns Shape Technology Policy Implementation</h1>
+            <p style="font-size: 0.27em; margin-top: 5px;">Ruth Acolatse & Lisa Thanh Thanh Lam</p>
+            <p style="margin-top: 3px;">Universidade Lusofona | Artificial Intelligence for Sustainable Societies</p>
+            <p style="margin-top: 10px; color: #888;">Introduction to Data Science Project</p>
+        </div>
+
+        <!-- Slide 2: Research Questions -->
+        <div class="slide">
+            <h2>Research Questions</h2>
+            <ul>
+                <li>How does tech production differ between Global North and South?</li>
+                <li>What are regional tech adoption rates?</li>
+                <li>How do these differences correlate with <span class="highlight">policy readiness</span>?</li>
+                <li>Which countries write ambitious AI laws without local AI industries?</li>
+            </ul>
+            <div class="data-box" style="margin-top: 5px;">
+                <h3>Hypothesis</h3>
+                <p>Countries with lower tech production and slower adoption rates often <span class="highlight">import technologies and policies</span>, creating dependencies and misalignments between technology use and governance capacity.</p>
+            </div>
+        </div>
+
+        <!-- Slide 3: Key Finding -->
+        <div class="slide">
+            <h2>The Two-Tier Structure</h2>
+            <div class="two-column">
+                <div>
+                    <h3>Tech Leaders</h3>
+                    <p class="stat">0.73</p>
+                    <p>Average AI Preparedness Index</p>
+                    <ul style="margin-top: 20px;">
+                        <li>USA, Europe, Other Advanced</li>
+                        <li>Strong digital infrastructure</li>
+                        <li>Skilled workforce</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Emerging Economies</h3>
+                    <p class="stat">0.50</p>
+                    <p>Average AI Preparedness Index</p>
+                    <ul style="margin-top: 3px;">
+                        <li>China, Latin America, Asia, LICs</li>
+                        <li>Infrastructure gaps</li>
+                        <li>Policy importation</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 7px; font-size: 0.28em;">
+                <span class="highlight">46% preparedness gap</span>
+            </p>
+        </div>
+
+        <!-- Slide 4: Methodology -->
+        <div class="slide">
+            <h2>Data Science Methodology</h2>
+            <h3>Data Sources</h3>
+            <ul>
+                <li>IMF AI Preparedness Index (174 countries)</li>
+                <li>World Bank Digital Progress Report 2023</li>
+                <li>UN & ILO AI Divide Report 2024</li>
+                <li>Kaggle, Oxford Insights, Our World in Data</li>
+            </ul>
+            <h3>Methods & Tools</h3>
+            <ul>
+                <li><strong>Python libraries:</strong> Pandas, NumPy, Matplotlib, scikit-learn</li>
+                <li><strong>K-Means clustering</strong> (k=2, silhouette=0.500)</li>
+                <li><strong>Linear regression</strong> for trend analysis</li>
+                <li><strong>12 visualization types</strong> for comprehensive analysis</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: AI Preparedness vs GDP Gains -->
+        <div class="slide">
+            <h2>AI Preparedness Determines Economic Impact</h2>
+            <div class="chart-placeholder">
+                [Scatter Plot: AI Preparedness Index vs Projected GDP Gain]<br>
+                Strong correlation: r = 0.92
+            </div>
+            <table>
+                <tr>
+                    <th>Region</th>
+                    <th>AI Preparedness</th>
+                    <th>10-Year GDP Gain</th>
+                </tr>
+                <tr>
+                    <td>USA</td>
+                    <td>0.77</td>
+                    <td><span class="highlight">5.4%</span></td>
+                </tr>
+                <tr>
+                    <td>Europe/Switzerland</td>
+                    <td>0.68</td>
+                    <td>4.4%</td>
+                </tr>
+                <tr>
+                    <td>China</td>
+                    <td>0.64</td>
+                    <td>3.5%</td>
+                </tr>
+                <tr>
+                    <td>Low-Income Countries</td>
+                    <td>0.35</td>
+                    <td><span class="highlight">2.7%</span></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 6: Clustering Analysis -->
+        <div class="slide">
+            <h2>K-Means Clustering Results</h2>
+            <div class="chart-placeholder">
+                [Scatter Plot: Government Policy Index vs High-Tech Exports]<br>
+                Two distinct clusters identified
+            </div>
+            <div class="two-column" style="margin-top: 5px;">
+                <div class="data-box">
+                    <h3>Cluster 0 (Global South)</h3>
+                    <p><strong>Centroid:</strong> (33.2, 4.3)</p>
+                    <p>Lower policy scores + Lower tech exports</p>
+                </div>
+                <div class="data-box">
+                    <h3>Cluster 1 (Global North)</h3>
+                    <p><strong>Centroid:</strong> (73.3, 19.0)</p>
+                    <p><span class="highlight">2.2x</span> higher policy scores</p>
+                    <p><span class="highlight">4.4x</span> higher tech exports</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Critical Finding -->
+        <div class="slide">
+            <h2>The Policy-Capacity Mismatch</h2>
+            <div class="data-box">
+                <h3>Global North</h3>
+                <p>Production-Policy Correlation: <span class="stat" style="font-size: 0.5em;">r = 0.72</span></p>
+                <p>Policy follows production organically</p>
+            </div>
+            <div class="data-box" style="margin-top: 3px;">
+                <h3>Global South</h3>
+                <p>Production-Policy Correlation: <span class="stat" style="font-size: 0.5em;">r = 0.23</span></p>
+                <p><span class="highlight">Policies imported without local capacity</span></p>
+            </div>
+            <p style="margin-top: 5px; font-size: 0.26em;">This validates our hypothesis: developing countries adopt externally-designed policies that may not fit local contexts.</p>
+        </div>
+
+        <!-- Slide 8: Adoption Trends -->
+        <div class="slide">
+            <h2>Internet Adoption: Surprising Pattern</h2>
+            <div class="chart-placeholder">
+                [Line Chart: Internet Users Over Time by Region]
+            </div>
+            <h3>Linear Regression Results</h3>
+            <ul>
+                <li><strong>Global South slope:</strong> <span class="highlight">113.014</span></li>
+                <li><strong>Global North slope:</strong> 74.431</li>
+            </ul>
+            <p style="margin-top: 3px; font-size: 0.25em;">The Global South shows <span class="highlight">51.8% faster growth</span> in internet adoption, demonstrating technology leapfrogging—skipping fixed infrastructure in favor of mobile solutions.</p>
+        </div>
+
+        <!-- Slide 9: Infrastructure Disparities -->
+        <div class="slide">
+            <h2>The Investment Gap</h2>
+            <table>
+                <tr>
+                    <th>Metric</th>
+                    <th>Global North</th>
+                    <th>Global South</th>
+                </tr>
+                <tr>
+                    <td>Venture Capital (2008-2017)</td>
+                    <td>$694B (US alone)</td>
+                    <td>$24B (EMs excl. China/India)</td>
+                </tr>
+                <tr>
+                    <td>Data Centers</td>
+                    <td>19x more</td>
+                    <td>Baseline</td>
+                </tr>
+                <tr>
+                    <td>Global AI Patents (2024)</td>
+                    <td>90%+</td>
+                    <td>&lt;10% (excl. China)</td>
+                </tr>
+                <tr>
+                    <td>Internet Access</td>
+                    <td>Near universal</td>
+                    <td>43% lack access</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Slide 10: Implications -->
+        <div class="slide">
+            <h2>Policy Implications</h2>
+            <h3>Digital Sovereignty at Risk</h3>
+            <ul style="margin-top: 2px;">
+                <li>Countries forced into regulatory dependencies</li>
+                <li>Unable to design governance systems for local contexts</li>
+            </ul>
+            <h3>Economic Dependency Compounds</h3>
+            <ul style="margin-top: 2px;">
+                <li>Low AIPI + Low adoption capacity = Widening gap</li>
+                <li>Advanced economies capture disproportionate AI benefits</li>
+            </ul>
+            <h3>The Preparedness Prerequisite</h3>
+            <ul style="margin-top: 2px;">
+                <li>Policies are ineffective without foundational infrastructure</li>
+                <li>Digital connectivity, skilled workforce, and innovation ecosystems must come <span class="highlight">before</span> complex regulations</li>
+            </ul>
+        </div>
+
+        <!-- Slide 11: Recommendations -->
+        <div class="slide">
+            <h2>Recommendations for Global South</h2>
+            <h3>For Policymakers</h3>
+            <ul style="margin-top: 2px;">
+                <li><strong>Invest in foundations first:</strong> Digital infrastructure and human capital before importing complex AI regulations</li>
+                <li><strong>Regional cooperation:</strong> Form tech cooperation blocks to share resources and develop local innovation ecosystems</li>
+                <li><strong>Context-appropriate policies:</strong> Adapt policies to local capacity rather than copy-paste from advanced economies</li>
+            </ul>
+            <h3>For Future Research</h3>
+            <ul style="margin-top: 2px;">
+                <li>Expand to country-level analysis (174 countries)</li>
+                <li>Measure policy implementation outcomes, not just existence</li>
+                <li>Develop "Policy-Capacity Alignment Score"</li>
+            </ul>
+        </div>
+
+        <!-- Slide 12: Conclusion -->
+        <div class="slide">
+            <h2>Key Takeaways</h2>
+            <div class="data-box" style="margin-bottom: 1px; padding: 2px;">
+                <p style="font-size: 0.2em;">✓ <strong>Validated hypothesis:</strong> Policy importation without local capacity (r=0.23 vs r=0.72)</p>
+            </div>
+            <div class="data-box" style="margin-bottom: 1px; padding: 2px;">
+                <p style="font-size: 0.2em;">✓ <strong>Clear two-tier structure:</strong> 46% preparedness gap between regions</p>
+            </div>
+            <div class="data-box" style="margin-bottom: 1px; padding: 2px;">
+                <p style="font-size: 0.2em;">✓ <strong>Strong preparedness-impact link:</strong> r=0.92 correlation with GDP gains</p>
+            </div>
+            <div class="data-box" style="margin-bottom: 1px; padding: 2px;">
+                <p style="font-size: 0.2em;">✓ <strong>Technology leapfrogging observed:</strong> Global South faster in internet adoption (51.8%)</p>
+            </div>
+            <p style="margin-top: 2px; font-size: 0.2em; text-align: center;">
+                <span class="highlight">AI preparedness determines who benefits from AI—infrastructure must precede regulation</span>
+            </p>
+        </div>
+
+        <!-- Slide 13: Thank You -->
+        <div class="slide">
+            <h1>Thank You</h1>
+            <p style="font-size: 0.27em; margin-top: 10px;">Questions?</p>
+            <div style="margin-top: 15px;">
+                <p>Ruth Acolatse - acolatse@tlu.ee</p>
+                <p>Lisa Thanh Thanh Lam - llam@tlu.ee</p>
+            </div>
+            <p style="margin-top: 10px; color: #888; font-size: 0.23em;">
+                Data Science Project | Universidade Lusofona<br>
+                Artificial Intelligence for Sustainable Societies
+            </p>
+        </div>
+    </div>
+
+    <div class="slide-number">
+        <span id="current-slide">1</span> / <span id="total-slides">13</span>
+    </div>
+
+    <div class="controls">
+        <button id="prev-btn" onclick="prevSlide()">← Previous</button>
+        <button id="next-btn" onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('total-slides').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('current-slide').textContent = currentSlide + 1;
+            
+            document.getElementById('prev-btn').disabled = currentSlide === 0;
+            document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>

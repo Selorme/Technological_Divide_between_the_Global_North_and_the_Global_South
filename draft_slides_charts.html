@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Divide Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .slide {
+            background: white;
+            width: 90vw;
+            height: 90vh;
+            max-width: 1200px;
+            max-height: 675px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px 60px;
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow-y: auto;
+        }
+        
+        .slide.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 2em;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: #667eea;
+            font-size: 1.5em;
+            margin: 20px 0 15px 0;
+        }
+        
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 12px;
+        }
+        
+        ul {
+            margin-left: 30px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #667eea33 0%, #764ba233 100%);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .chart-container {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .chart-container img {
+            max-width: 100%;
+            max-height: 450px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .slide-number {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .authors {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 20px;
+        }
+        
+        .key-stat {
+            background: #667eea;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+        
+        th, td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .methodology-box {
+            background: #f8f9fa;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-number">1 / 25</div>
+            <h1 style="margin-top: 80px;">Tech Divide: How Global Tech Production and Adoption Patterns Shape Technology Policy Implementation</h1>
+            <div class="authors">
+                <p><strong>Ruth Acolatse</strong> (acolatse@tlu.ee)</p>
+                <p><strong>Lisa Thanh Thanh Lam</strong> (llam@tlu.ee)</p>
+                <p style="margin-top: 40px; font-style: italic;">Artificial Intelligence for Sustainable Societies<br>Introduction to Data Science</p>
+                <p style="margin-top: 20px; color: #764ba2;">Instructors: Iolanda Velho & José Braga de Vasconcelos</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Project Objective -->
+        <div class="slide">
+            <div class="slide-number">2 / 25</div>
+            <h2>Project Objective</h2>
+            <div class="highlight">
+                <p><strong>Main Goal:</strong> To analyze disparities in technology production and adoption between the Global North and Global South, and assess how these disparities influence policy readiness, innovation capacity, and regulatory adoption.</p>
+            </div>
+            <h3>Key Areas of Investigation:</h3>
+            <ul>
+                <li>AI governance frameworks</li>
+                <li>Data protection laws</li>
+                <li>Cybersecurity frameworks</li>
+                <li>Digital transformation policies</li>
+            </ul>
+        </div>
+
+        <!-- Slide 3: Research Questions -->
+        <div class="slide">
+            <div class="slide-number">3 / 25</div>
+            <h2>Research Questions</h2>
+            <div class="methodology-box">
+                <h3>1. Tech Production Disparities</h3>
+                <p>How does the rate of tech production (patents, startups, R&D spending) differ between Global North and Global South?</p>
+            </div>
+            <div class="methodology-box">
+                <h3>2. Tech Adoption Rates</h3>
+                <p>What are the tech adoption rates across regions (internet usage, mobile penetration, AI adoption)?</p>
+            </div>
+            <div class="methodology-box">
+                <h3>3. Policy Readiness Correlation</h3>
+                <p>How do these differences correlate with policy readiness—AI strategies, data protection laws, digital frameworks?</p>
+            </div>
+            <div class="methodology-box">
+                <h3>4. Economic Capacity vs Policy Activity</h3>
+                <p>Which countries write ambitious AI laws without local AI industries?</p>
+            </div>
+        </div>
+
+        <!-- Slide 4: Hypothesis -->
+        <div class="slide">
+            <div class="slide-number">4 / 25</div>
+            <h2>Research Hypothesis</h2>
+            <div class="highlight" style="font-size: 1.3em; padding: 30px; text-align: center;">
+                <p><strong>Countries with lower tech production and slower adoption rates often import technologies and policies, creating dependencies and misalignments between technology use and governance capacity.</strong></p>
+            </div>
+            <h3>What This Means:</h3>
+            <ul>
+                <li>Global South countries adopt externally-designed policies</li>
+                <li>Lack of local tech infrastructure to support imported regulations</li>
+                <li>Growing digital dependency on Global North technologies</li>
+                <li>Misalignment between policy ambitions and actual capacity</li>
+            </ul>
+        </div>
+
+        <!-- Slide 5: Key Findings Overview -->
+        <div class="slide">
+            <div class="slide-number">5 / 25</div>
+            <h2>Key Findings Overview</h2>
+            <div class="stat-grid">
+                <div class="key-stat">
+                    Global North AIPI: 0.73<br>
+                    Global South AIPI: 0.50<br>
+                    <span style="font-size: 0.8em;">46% Preparedness Gap</span>
+                </div>
+                <div class="key-stat">
+                    USA GDP Gain: 5.4%<br>
+                    LIC GDP Gain: 2.7%<br>
+                    <span style="font-size: 0.8em;">2x Economic Divergence</span>
+                </div>
+                <div class="key-stat">
+                    North Policy Correlation: r=0.72<br>
+                    South Policy Correlation: r=0.23<br>
+                    <span style="font-size: 0.8em;">Policy Importation</span>
+                </div>
+                <div class="key-stat">
+                    AIPI-GDP Correlation: r=0.92<br>
+                    <span style="font-size: 0.8em;">Strong Link Between Preparedness & Economic Gains</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Data Sources -->
+        <div class="slide">
+            <div class="slide-number">6 / 25</div>
+            <h2>Data Sources</h2>
+            <div class="two-column">
+                <div>
+                    <h3>International Organizations:</h3>
+                    <ul>
+                        <li>IMF - AI Impact Models</li>
+                        <li>World Bank - Digital Progress Report</li>
+                        <li>UN & ILO - Future of Work</li>
+                        <li>ITU - Connectivity Data</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Research Institutions:</h3>
+                    <ul>
+                        <li>World Economic Forum</li>
+                        <li>Oxford Insights - Gov AI Readiness</li>
+                        <li>Kaggle - AI Preparedness Dataset</li>
+                        <li>Our World in Data</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlight">
+                <p><strong>Coverage:</strong> 174 countries across 7 macro-regions (2000-2024)</p>
+            </div>
+        </div>
+
+        <!-- Slide 7: Methodology -->
+        <div class="slide">
+            <div class="slide-number">7 / 25</div>
+            <h2>Methodology</h2>
+            <h3>Data Science Approach:</h3>
+            <ul>
+                <li><strong>Data Collection:</strong> Multi-source integration (IMF, World Bank, UN, Kaggle)</li>
+                <li><strong>Data Processing:</strong> Pandas for manipulation, NumPy for numerical operations</li>
+                <li><strong>Visualization:</strong> Matplotlib - 12 different chart types</li>
+                <li><strong>Analysis:</strong> K-Means clustering (k=2), Linear regression, Correlation analysis</li>
+            </ul>
+            <div class="highlight">
+                <p><strong>Key Indices Created:</strong></p>
+                <ul>
+                    <li>Tech Production Index (R&D + Patents + Startups)</li>
+                    <li>Tech Adoption Index (Mobile + Internet + Digital Skills)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 8: AIPI Distribution Box Plot -->
+        <div class="slide">
+            <div class="slide-number">8 / 25</div>
+            <h2>AI Preparedness Distribution</h2>
+            <div class="chart-container">
+                <img src="AIPI box plot.png" alt="Box Plot: AIPI Distribution">
+            </div>
+            <div class="highlight">
+                <p><strong>Key Insight:</strong> Clear separation between Global North (median ~0.73) and Global South (median ~0.50). Even the highest Global South countries lag behind North averages.</p>
+            </div>
+        </div>
+
+        <!-- Slide 9: AIPI by Region Line Chart -->
+        <div class="slide">
+            <div class="slide-number">9 / 25</div>
+            <h2>AI Preparedness by Region</h2>
+            <div class="chart-container">
+                <img src="AIPI region.png" alt="Line Chart: AIPI by Region">
+            </div>
+            <div class="highlight">
+                <p><strong>Analysis:</strong> Consistent downward trend from USA (0.77) to LIC (0.35). The gap widens significantly after China, indicating a two-tier global structure.</p>
+            </div>
+        </div>
+
+        <!-- Slide 10: Average AIPI Distribution Pie Chart -->
+        <div class="slide">
+            <div class="slide-number">10 / 25</div>
+            <h2>Global AIPI Share</h2>
+            <div class="chart-container">
+                <img src="aipi pie chart.png" alt="Pie Chart: Average AIPI Distribution">
+            </div>
+            <div class="highlight">
+                <p><strong>Finding:</strong> Global North holds 59.4% of preparedness capacity despite representing fewer countries, while Global South holds 40.6% despite larger population.</p>
+            </div>
+        </div>
+
+        <!-- Slide 11: AIPI vs Economic Impact -->
+        <div class="slide">
+            <div class="slide-number">11 / 25</div>
+            <h2>AI Preparedness → Economic Gains</h2>
+            <div class="chart-container">
+                <img src="AIPI vs GDP.png" alt="Scatter Plot: AIPI vs Economic Impact">
+            </div>
+            <div class="highlight">
+                <p><strong>Correlation: r=0.92</strong> - Strong positive relationship between AI preparedness and projected GDP gains. Higher AIPI directly translates to greater economic benefits.</p>
+            </div>
+        </div>
+
+        <!-- Slide 12: Stacked Sector Exposure -->
+        <div class="slide">
+            <div class="slide-number">12 / 25</div>
+            <h2>Sector AI Exposure by Region</h2>
+            <div class="chart-container">
+                <img src="stacked bar chart.png" alt="Area Chart: Stacked Sector Exposure">
+            </div>
+            <div class="highlight">
+                <p><strong>Insight:</strong> AI-Intensive sectors (red) dominate all regions, but USA/EUS/OAD have larger overall exposure. Non-tradable sectors show similar patterns globally.</p>
+            </div>
+        </div>
+
+        <!-- Slide 13: Bubble Chart AI Exposure -->
+        <div class="slide">
+            <div class="slide-number">13 / 25</div>
+            <h2>AI Exposure by Region (Bubble Size)</h2>
+            <div class="chart-container">
+                <img src="bubble chart ai exposure.png" alt="Bubble Chart: Size = AI Exposure">
+            </div>
+            <div class="highlight">
+                <p><strong>Visualization:</strong> Bubble size represents total AI exposure. USA has both highest AIPI and largest exposure, while LIC has low preparedness despite moderate exposure—policy mismatch indicator.</p>
+            </div>
+        </div>
+
+        <!-- Slide 14: Comprehensive Dashboard -->
+        <div class="slide">
+            <div class="slide-number">14 / 25</div>
+            <h2>Comprehensive Analysis Dashboard</h2>
+            <div class="chart-container">
+                <img src="diverse_charts_analysis.png" alt="12-Chart Dashboard" style="max-height: 500px;">
+            </div>
+            <p style="text-align: center; font-size: 0.9em; color: #666;">Complete visualization suite showing all 12 chart types used in analysis</p>
+        </div>
+
+        <!-- Slide 15: Internet User Share Donut -->
+        <div class="slide">
+            <div class="slide-number">15 / 25</div>
+            <h2>Global Internet User Distribution</h2>
+            <div class="chart-container">
+                <img src="donut chart.png" alt="Donut Chart: Internet User Share">
+            </div>
+            <div class="highlight">
+                <p><strong>Key Finding:</strong> HIC (36.4%) and UMIC (31.2%) dominate internet access, while LIC (10.3%) remains severely underconnected—digital divide in action.</p>
+            </div>
+        </div>
+
+        <!-- Slide 16: Additional Analysis Dashboard -->
+        <div class="slide">
+            <div class="slide-number">16 / 25</div>
+            <h2>Detailed Metrics Dashboard</h2>
+            <div class="chart-container">
+                <img src="global_tech_divide_analysis.png" alt="9-Chart Analysis Dashboard" style="max-height: 500px;">
+            </div>
+            <p style="text-align: center; font-size: 0.9em; color: #666;">Regional breakdowns of AIPI, sector composition, and adoption metrics</p>
+        </div>
+
+        <!-- Slide 17: AIPI vs AI Exposure Grouped Bar -->
+        <div class="slide">
+            <div class="slide-number">17 / 25</div>
+            <h2>Preparedness vs Exposure Gap</h2>
+            <div class="chart-container">
+                <img src="grouped bar chart AIPI vs Exposure.png" alt="Grouped Bar: AIPI vs AI Exposure">
+            </div>
+            <div class="highlight">
+                <p><strong>Critical Insight:</strong> When AI Exposure (purple) exceeds AIPI (blue), regions face challenges. EML, EMA, LIC show high exposure but low preparedness—imported tech without capacity.</p>
+            </div>
+        </div>
+
+        <!-- Slide 18: Internet User Penetration -->
+        <div class="slide">
+            <div class="slide-number">18 / 25</div>
+            <h2>Internet Access by Income Level</h2>
+            <div class="chart-container">
+                <img src="horizontal bar user penetration.png" alt="Horizontal Bar: Internet User Penetration">
+            </div>
+            <div class="highlight">
+                <p><strong>Digital Divide:</strong> HIC (92%) vs LIC (26%) represents 3.5x gap in basic connectivity—foundation for AI readiness missing in low-income countries.</p>
+            </div>
+        </div>
+
+        <!-- Slide 19: Clustering Results -->
+        <div class="slide">
+            <div class="slide-number">19 / 25</div>
+            <h2>K-Means Clustering (k=2)</h2>
+            <div class="chart-container">
+                <img src="k-means + silhouette.png" alt="K-Means Clustering Results">
+            </div>
+            <div class="two-column">
+                <div>
+                    <h3>Tech Leaders (Pink):</h3>
+                    <p>USA, OAD, EUS<br>Avg AIPI: 0.73<br>Avg GDP Gain: 14.2%</p>
+                </div>
+                <div>
+                    <h3>Emerging Economies (Teal):</h3>
+                    <p>CHN, EML, EMA, LIC<br>Avg AIPI: 0.50<br>Avg GDP Gain: 10.7%</p>
+                </div>
+            </div>
+            <p><strong>Silhouette Score: 0.500</strong> - Reasonable cluster separation validates two-tier structure</p>
+        </div>
+
+        <!-- Slide 20: Multi-Line Adoption Trends -->
+        <div class="slide">
+            <div class="slide-number">20 / 25</div>
+            <h2>Technology Adoption Trends</h2>
+            <div class="chart-container">
+                <img src="multi line adoption trend.png" alt="Multi-Line: Adoption Trends by Income Group">
+            </div>
+            <div class="highlight">
+                <p><strong>Convergence Pattern:</strong> All income groups show declining gaps in internet/mobile, but digital payments remain highly stratified—quality of connectivity matters.</p>
+            </div>
+        </div>
+
+        <!-- Slide 21: Internet vs Digital Payments -->
+        <div class="slide">
+            <div class="slide-number">21 / 25</div>
+            <h2>Digital Economy Readiness</h2>
+            <div class="chart-container">
+                <img src="scatter plot.png" alt="Scatter: Internet vs Digital Payments">
+            </div>
+            <div class="highlight">
+                <p><strong>Economic Activity Gap:</strong> HIC shows 92% internet + 92% digital payments. LIC has 26% internet but only 24% digital payments—infrastructure alone insufficient for digital economy.</p>
+            </div>
+        </div>
+
+        <!-- Slide 22: Sector Composition Stacked Bar -->
+        <div class="slide">
+            <div class="slide-number">22 / 25</div>
+            <h2>Economic Sector Composition</h2>
+            <div class="chart-container">
+                <img src="stacked bar chart.png" alt="Stacked Bar: Sector Composition">
+            </div>
+            <div class="highlight">
+                <p><strong>Industrial Structure:</strong> USA has highest AI-Intensive sector (red) proportion. LIC economies remain dominated by tradable/non-tradable sectors—limits AI adoption potential.</p>
+            </div>
+        </div>
+
+        <!-- Slide 23: Policy Implications -->
+        <div class="slide">
+            <div class="slide-number">23 / 25</div>
+            <h2>Policy Implications</h2>
+            <h3>For Global South Policymakers:</h3>
+            <div class="methodology-box">
+                <p><strong>1. Infrastructure First:</strong> Prioritize digital infrastructure and human capital before importing complex AI regulations</p>
+            </div>
+            <div class="methodology-box">
+                <p><strong>2. Regional Cooperation:</strong> Form regional tech cooperation blocks to share resources and develop local innovation ecosystems</p>
+            </div>
+            <div class="methodology-box">
+                <p><strong>3. Context-Appropriate Policy:</strong> Adapt policies to local capacity rather than copy-paste from advanced economies</p>
+            </div>
+            <div class="methodology-box">
+                <p><strong>4. Capacity Building:</strong> Invest in STEM education, digital literacy, and innovation infrastructure before regulatory frameworks</p>
+            </div>
+        </div>
+
+        <!-- Slide 24: Conclusions -->
+        <div class="slide">
+            <div class="slide-number">24 / 25</div>
+            <h2>Conclusions</h2>
+            <div class="highlight">
+                <h3>Hypothesis Validated:</h3>
+                <p>Global South regions show policy adoption without proportional production capacity (r=0.23 vs r=0.72 for Global North)</p>
+            </div>
+            <h3>Key Takeaways:</h3>
+            <ul>
+                <li><strong>Two-Tier System:</strong> 46% preparedness gap creates diverging economic trajectories</li>
+                <li><strong>Preparedness = Prosperity:</strong> r=0.92 correlation between AIPI and GDP gains</li>
+                <li><strong>Policy-Capacity Mismatch:</strong> Imported policies without supporting infrastructure create dependencies</li>
+                <li><strong>Digital Sovereignty at Risk:</strong> Growing reliance on externally-designed governance frameworks</li>
+            </ul>
+        </div>
+
+        <!-- Slide 25: Future Research -->
+        <div class="slide">
+            <div class="slide-number">25 / 25</div>
+            <h2>Future Research Directions</h2>
+            <h3>Extensions:</h3>
+            <ul>
+                <li><strong>Country-Level Analysis:</strong> Expand from 7 regions to 174 individual countries for nuanced clustering (k=5-7)</li>
+                <li><strong>Longitudinal Tracking:</strong> Measure policy implementation outcomes, not just policy existence</li>
+                <li><strong>Qualitative Integration:</strong> Interview policymakers to understand why policies are imported without local tech industries</li>
+                <li><strong>New Metrics:</strong> Develop "Policy-Capacity Alignment Score" to identify mismatches</li>
+            </ul>
+            <h3>Technical Extensions:</h3>
+            <ul>
+                <li>Time-series forecasting to predict which countries will narrow gap by 2030</li>
+                <li>Network analysis of technology transfer patterns</li>
+                <li>Interactive dashboard for real-time tracking</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 0;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides - 1;
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
